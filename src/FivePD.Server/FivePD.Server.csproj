@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
     <PropertyGroup>
         <AssemblyName>FivePD.Server.net</AssemblyName>
         <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
@@ -110,7 +110,7 @@
     </ItemGroup>
      <Target Name="CopyNativeSQLite" AfterTargets="Build">
         <ItemGroup>
-            <NativeFiles Include="$(NuGetPackageRoot)sqlite\3.53.4\runtimes\win-x64\native\e_sqlite3.dll" />
+            <NativeFiles Include="$(NuGetPackageRoot)sourcegear.sqlite3\3.50.4.2\runtimes\win-x64\native\e_sqlite3.dll" />
         </ItemGroup>
         <Copy SourceFiles="@(NativeFiles)"
               DestinationFolder="$(OutputPath)\runtimes\win-x64\native"
