@@ -32,7 +32,7 @@ public class IncidentHistoryRepository : BaseRepository<IncidentHistory, Inciden
             .Into(this.TableName)
             .Insert(new
             {
-                incidentHistory.IncidentId,
+                incidentHistory.Id, incidentHistory.IncidentId,
                 incidentHistory.Title,
                 incidentHistory.Description,
                 incidentHistory.Location,
@@ -41,8 +41,8 @@ public class IncidentHistoryRepository : BaseRepository<IncidentHistory, Inciden
                 incidentHistory.GeneratedAt,
             })
             .Build();
-        var id = connection.ExecuteScalar<string>(builderResult.Sql, builderResult.Parameters);
-        incidentHistory.Id = id;
+        connection.Execute(builderResult.Sql, builderResult.Parameters);
+
         return incidentHistory;
     }
 
